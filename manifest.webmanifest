@@ -1,0 +1,19 @@
+{
+  "name": "Flashbox Mobile Character Studio",
+  "short_name": "Flashbox",
+  "description": "Build and animate a fantasy character loadout.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101016",
+  "theme_color": "#101016",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
