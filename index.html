@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101016">
+    <meta name="description" content="A pocket-sized fantasy character loadout and animation showcase.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Flashbox Mobile</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Flashbox Mobile home">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span>flashbox<span class="brand-light">/mobile</span></span>
+        </a>
+        <span class="build-pill"><span class="live-dot"></span> CHARACTER STUDIO</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div>
+            <p class="eyebrow">YOUR POCKET-SIZED ART STUDIO</p>
+            <h1>Build your <span>legend.</span></h1>
+            <p class="intro-copy">Mix your loadout, bring companions to life, and set the scene.</p>
+          </div>
+          <label class="save-field">
+            <span>LOADOUT NAME</span>
+            <input id="loadout-name" type="text" maxlength="28" value="Moonlit Vanguard" autocomplete="off">
+          </label>
+        </section>
+
+        <div class="studio-layout">
+          <section class="preview-column" aria-label="Character preview">
+            <div class="preview-card">
+              <div class="preview-head">
+                <div>
+                  <p class="eyebrow">LIVE PREVIEW</p>
+                  <h2 id="preview-title">Moonlit Vanguard</h2>
+                </div>
+                <div class="preview-actions">
+                  <input id="swf-file" type="file" accept=".swf,application/x-shockwave-flash" hidden>
+                  <button class="swf-button" id="load-swf" type="button">Open SWF</button>
+                  <button class="icon-button" id="randomize" type="button" aria-label="Randomize look" title="Randomize look">⤨</button>
+                </div>
+              </div>
+              <div class="stage" id="stage">
+                <div class="stage-glow"></div>
+                <div class="stage-stars" aria-hidden="true"></div>
+                <svg id="character-art" viewBox="0 0 440 570" role="img" aria-label="Fantasy character with two weapons, companions, and a ground rune"></svg>
+                <section class="ruffle-stage" id="ruffle-stage" aria-label="Ruffle SWF preview" hidden>
+                  <div id="ruffle-player-container"></div>
+                  <div class="ruffle-placeholder" id="ruffle-placeholder">
+                    <span class="ruffle-mark">R</span>
+                    <h3>Play a Flash file</h3>
+                    <p>Choose an SWF from your device to preview it with Ruffle. Loadout controls apply to the character showcase.</p>
+                    <button class="swf-button" id="select-swf" type="button">Choose SWF file</button>
+                  </div>
+                  <div class="ruffle-filebar" id="ruffle-filebar" hidden>
+                    <span class="ruffle-file-dot"></span>
+                    <span id="ruffle-file-name">Flash movie</span>
+                    <span class="ruffle-mode-note">SWF preview</span>
+                    <button type="button" id="back-to-character">Character showcase</button>
+                  </div>
+                </section>
+                <div class="stage-caption"><span class="caption-dot"></span><span id="stage-caption">MOONLIT VANGUARD</span></div>
+              </div>
+              <div class="preview-footer" id="preview-stats">
+                <div class="stat"><span class="stat-icon">⚔</span><span><b id="weapon-count">2</b><small>WEAPONS</small></span></div>
+                <div class="stat"><span class="stat-icon">✦</span><span><b id="companion-count">2</b><small>COMPANIONS</small></span></div>
+                <div class="stat"><span class="stat-icon">◉</span><span><b id="rune-status">ON</b><small>GROUND RUNE</small></span></div>
+              </div>
+            </div>
+            <div class="motion-bar">
+              <span class="motion-label">SHOWCASE MOTION</span>
+              <div class="motion-options" role="group" aria-label="Showcase animation">
+                <button type="button" class="motion-choice selected" data-motion="idle">Idle</button>
+                <button type="button" class="motion-choice" data-motion="bounce">Bounce</button>
+                <button type="button" class="motion-choice" data-motion="orbit">Orbit</button>
+              </div>
+              <button type="button" class="motion-toggle" id="motion-toggle" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
+            </div>
+          </section>
+
+          <section class="editor-card" aria-label="Loadout editor">
+            <div class="editor-header">
+              <div>
+                <p class="eyebrow">LOADOUT EDITOR</p>
+                <h2>Make it yours</h2>
+              </div>
+              <button class="text-button" type="button" id="reset">Reset</button>
+            </div>
+            <nav class="tabs" aria-label="Editor sections">
+              <button type="button" class="tab active" data-tab="gear">Gear <span>6</span></button>
+              <button type="button" class="tab" data-tab="companions">Companions <span>2</span></button>
+              <button type="button" class="tab" data-tab="scene">Scene <span>3</span></button>
+            </nav>
+            <div id="editor-content" class="editor-content"></div>
+            <div class="editor-footnote"><span>✦</span> Changes save automatically on this device.</div>
+          </section>
+        </div>
+      </main>
+      <footer class="footer"><span>FLASHBOX MOBILE</span><span>MADE FOR THE LITTLE SCREEN <span class="footer-star">✦</span></span></footer>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script>
+      window.RufflePlayer = window.RufflePlayer || {};
+      window.RufflePlayer.config = {
+        autoplay: "auto",
+        letterbox: "on",
+        contextMenu: "off",
+        unmuteOverlay: "visible"
+      };
+    </script>
+    <script src="./vendor/ruffle/ruffle.js" defer></script>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
